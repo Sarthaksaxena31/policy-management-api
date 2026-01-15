@@ -58,7 +58,7 @@ class CPUMonitor {
      */
     start() {
         if (this.monitoring) {
-            console.log('⚠️  CPU monitoring is already running');
+            console.log('  CPU monitoring is already running');
             return;
         }
 
@@ -78,7 +78,7 @@ class CPUMonitor {
                 // Check if threshold exceeded
                 if (cpuUsage >= this.threshold) {
                     console.log(`🚨 [${timestamp}] CPU USAGE CRITICAL: ${cpuUsage}%`);
-                    console.log(`🔄 Restarting server due to high CPU usage...`);
+                    console.log(` Restarting server due to high CPU usage...`);
 
                     this.stop();
 
@@ -88,7 +88,7 @@ class CPUMonitor {
                 }
 
             } catch (error) {
-                console.error('❌ Error monitoring CPU:', error);
+                console.error(' Error monitoring CPU:', error);
             }
         }, this.checkInterval);
     }

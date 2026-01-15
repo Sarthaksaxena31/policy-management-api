@@ -1,9 +1,5 @@
 const mongoose = require('mongoose');
 
-/**
- * Policy Schema
- * Main policy document with references to all related collections
- */
 const policySchema = new mongoose.Schema({
     policyNumber: {
         type: String,

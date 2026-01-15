@@ -1,19 +1,10 @@
 const ScheduledMessage = require('../models/ScheduledMessage');
 const schedule = require('node-schedule');
 
-/**
- * Message Controller
- * Handles scheduled message operations
- */
 
 // Store active jobs in memory
 const activeJobs = new Map();
 
-/**
- * @desc    Schedule a message to be inserted at specific time
- * @route   POST /api/messages/schedule
- * @access  Public
- */
 exports.scheduleMessage = async (req, res) => {
     try {
         const { message, day, time } = req.body;
@@ -56,12 +47,12 @@ exports.scheduleMessage = async (req, res) => {
                     executedAt: new Date()
                 });
 
-                console.log(`✅ Message inserted: "${message}"`);
+                console.log(` Message inserted: "${message}"`);
 
                 // Remove from active jobs
                 activeJobs.delete(scheduledMessage._id.toString());
             } catch (error) {
-                console.error('❌ Error executing scheduled job:', error);
+                console.error(' Error executing scheduled job:', error);
 
                 // Update status to failed
                 await ScheduledMessage.findByIdAndUpdate(scheduledMessage._id, {
@@ -94,11 +85,6 @@ exports.scheduleMessage = async (req, res) => {
     }
 };
 
-/**
- * @desc    Get all scheduled messages
- * @route   GET /api/messages/scheduled
- * @access  Public
- */
 exports.getScheduledMessages = async (req, res) => {
     try {
         const messages = await ScheduledMessage.find().sort({ scheduledDate: 1 });
@@ -117,11 +103,6 @@ exports.getScheduledMessages = async (req, res) => {
     }
 };
 
-/**
- * @desc    Cancel a scheduled message
- * @route   DELETE /api/messages/scheduled/:id
- * @access  Public
- */
 exports.cancelScheduledMessage = async (req, res) => {
     try {
         const { id } = req.params;
@@ -166,10 +147,6 @@ exports.cancelScheduledMessage = async (req, res) => {
     }
 };
 
-/**
- * Initialize scheduled jobs on server startup
- * This restores any pending scheduled messages from the database
- */
 exports.initializeScheduledJobs = async () => {
     try {
         const pendingMessages = await ScheduledMessage.find({
@@ -177,7 +154,7 @@ exports.initializeScheduledJobs = async () => {
             scheduledDate: { $gt: new Date() }
         });
 
-        console.log(`📅 Initializing ${pendingMessages.length} pending scheduled messages...`);
+        console.log(` Initializing ${pendingMessages.length} pending scheduled messages...`);
 
         for (const message of pendingMessages) {
             const job = schedule.scheduleJob(message.scheduledDate, async function () {
@@ -189,10 +166,10 @@ exports.initializeScheduledJobs = async () => {
                         executedAt: new Date()
                     });
 
-                    console.log(`✅ Message inserted: "${message.message}"`);
+                    console.log(` Message inserted: "${message.message}"`);
                     activeJobs.delete(message._id.toString());
                 } catch (error) {
-                    console.error('❌ Error executing scheduled job:', error);
+                    console.error(' Error executing scheduled job:', error);
 
                     await ScheduledMessage.findByIdAndUpdate(message._id, {
                         status: 'failed',
@@ -207,7 +184,7 @@ exports.initializeScheduledJobs = async () => {
         }
 
     } catch (error) {
-        console.error('❌ Error initializing scheduled jobs:', error);
+        console.error(' Error initializing scheduled jobs:', error);
     }
 };
 

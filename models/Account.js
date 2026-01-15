@@ -1,9 +1,5 @@
 const mongoose = require('mongoose');
 
-/**
- * Account Schema
- * Stores user account information
- */
 const accountSchema = new mongoose.Schema({
     accountName: {
         type: String,

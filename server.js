@@ -51,9 +51,9 @@ app.use('/api/', limiter);
 
 // Add request logging for debugging
 app.use((req, res, next) => {
-    console.log(`📨 ${req.method} ${req.path}`);
+    console.log(` ${req.method} ${req.path}`);
     if (req.file) {
-        console.log(`📎 File: ${req.file.originalname}`);
+        console.log(` File: ${req.file.originalname}`);
     }
     next();
 });
@@ -131,12 +131,12 @@ const startServer = async () => {
         app.listen(PORT, () => {
             console.log('');
             console.log('═══════════════════════════════════════════════════════');
-            console.log(`🚀 Server running on port ${PORT}`);
-            console.log(`📡 Environment: ${process.env.NODE_ENV || 'development'}`);
+            console.log(` Server running on port ${PORT}`);
+            console.log(` Environment: ${process.env.NODE_ENV || 'development'}`);
             console.log(`🌐 API URL: http://localhost:${PORT}`);
             console.log('═══════════════════════════════════════════════════════');
             console.log('');
-            console.log('📋 Available Endpoints:');
+            console.log(' Available Endpoints:');
             console.log('   POST   /api/policies/upload           - Upload CSV/XLSX');
             console.log('   GET    /api/policies/search?username  - Search by username');
             console.log('   GET    /api/policies/aggregate        - Aggregated policies');
@@ -149,7 +149,7 @@ const startServer = async () => {
 
             // Display system info
             const sysInfo = cpuMonitor.getSystemInfo();
-            console.log('💻 System Information:');
+            console.log(' System Information:');
             console.log(`   Platform: ${sysInfo.platform}`);
             console.log(`   CPU Cores: ${sysInfo.cpuCores}`);
             console.log(`   Total Memory: ${sysInfo.totalMemory}`);
@@ -161,7 +161,7 @@ const startServer = async () => {
         });
 
     } catch (error) {
-        console.error('❌ Server startup failed:', error);
+        console.error(' Server startup failed:', error);
         process.exit(1);
     }
 };
@@ -170,13 +170,13 @@ const startServer = async () => {
  * Graceful Shutdown
  */
 process.on('SIGTERM', () => {
-    console.log('⚠️  SIGTERM received. Shutting down gracefully...');
+    console.log('  SIGTERM received. Shutting down gracefully...');
     cpuMonitor.stop();
     process.exit(0);
 });
 
 process.on('SIGINT', () => {
-    console.log('\n⚠️  SIGINT received. Shutting down gracefully...');
+    console.log('\n  SIGINT received. Shutting down gracefully...');
     cpuMonitor.stop();
     process.exit(0);
 });
@@ -185,7 +185,7 @@ process.on('SIGINT', () => {
  * Unhandled Promise Rejections
  */
 process.on('unhandledRejection', (err) => {
-    console.error('❌ Unhandled Promise Rejection:', err);
+    console.error(' Unhandled Promise Rejection:', err);
     cpuMonitor.stop();
     process.exit(1);
 });

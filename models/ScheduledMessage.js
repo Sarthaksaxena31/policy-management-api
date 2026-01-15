@@ -1,9 +1,5 @@
 const mongoose = require('mongoose');
 
-/**
- * Scheduled Message Schema
- * Stores messages to be inserted at specific times
- */
 const scheduledMessageSchema = new mongoose.Schema({
     message: {
         type: String,

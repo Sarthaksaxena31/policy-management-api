@@ -6,9 +6,6 @@ const {
     cancelScheduledMessage
 } = require('../controllers/messageController');
 
-/**
- * Message Routes
- */
 
 // @route   POST /api/messages/schedule
 // @desc    Schedule a message to be inserted at specific time

@@ -1,9 +1,5 @@
 const mongoose = require('mongoose');
 
-/**
- * LOB (Line of Business) Schema
- * Stores policy category information
- */
 const lobSchema = new mongoose.Schema({
     categoryName: {
         type: String,

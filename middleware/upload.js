@@ -2,10 +2,6 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-/**
- * Multer Configuration for File Uploads
- * Handles CSV and XLSX file uploads with validation
- */
 
 // Ensure upload directory exists
 const uploadDir = process.env.UPLOAD_DIR || './uploads';

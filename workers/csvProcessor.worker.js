@@ -4,10 +4,6 @@ const fs = require('fs');
 const csvParser = require('csv-parser');
 const XLSX = require('xlsx');
 
-/**
- * Worker Thread for Processing CSV/XLSX Files
- * This runs in a separate thread to avoid blocking the main event loop
- */
 
 // Import models (will connect to same DB)
 const Agent = require('../models/Agent');
@@ -17,10 +13,6 @@ const LOB = require('../models/LOB');
 const Carrier = require('../models/Carrier');
 const Policy = require('../models/Policy');
 
-/**
- * Helper function to get or create a document
- * Prevents duplicate entries
- */
 async function getOrCreate(Model, query, data) {
     try {
         let doc = await Model.findOne(query);
@@ -33,9 +25,6 @@ async function getOrCreate(Model, query, data) {
     }
 }
 
-/**
- * Process a single row of data
- */
 async function processRow(row, rowIndex = 0) {
     try {
         // 1. Get or Create Agent
@@ -116,9 +105,6 @@ async function processRow(row, rowIndex = 0) {
     }
 }
 
-/**
- * Main worker function
- */
 async function processFile() {
     const { filePath, mongoUri, fileType } = workerData;
 
@@ -128,7 +114,7 @@ async function processFile() {
             serverSelectionTimeoutMS: 5000
         });
 
-        console.log('✅ Worker: Connected to MongoDB');
+        console.log(' Worker: Connected to MongoDB');
 
         const results = {
             total: 0,
@@ -153,8 +139,8 @@ async function processFile() {
 
             // Log first row to help debug column names
             if (rows.length > 0) {
-                console.log('📋 First CSV row columns:', Object.keys(rows[0]));
-                console.log('📋 First row sample data:', JSON.stringify(rows[0], null, 2));
+                console.log(' First CSV row columns:', Object.keys(rows[0]));
+                console.log(' First row sample data:', JSON.stringify(rows[0], null, 2));
             }
 
             // Process each row
@@ -185,8 +171,8 @@ async function processFile() {
 
             // Log first row to help debug column names
             if (rows.length > 0) {
-                console.log('📋 First XLSX row columns:', Object.keys(rows[0]));
-                console.log('📋 First row sample data:', JSON.stringify(rows[0], null, 2));
+                console.log(' First XLSX row columns:', Object.keys(rows[0]));
+                console.log(' First row sample data:', JSON.stringify(rows[0], null, 2));
             }
 
             // Process each row

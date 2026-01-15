@@ -1,9 +1,5 @@
 const mongoose = require('mongoose');
 
-/**
- * Carrier Schema
- * Stores insurance carrier/company information
- */
 const carrierSchema = new mongoose.Schema({
     companyName: {
         type: String,

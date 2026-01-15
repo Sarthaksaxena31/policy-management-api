@@ -3,16 +3,7 @@ const path = require('path');
 const Policy = require('../models/Policy');
 const User = require('../models/User');
 
-/**
- * Policy Controller
- * Handles all policy-related operations
- */
 
-/**
- * @desc    Upload CSV/XLSX file and process with worker thread
- * @route   POST /api/policies/upload
- * @access  Public
- */
 exports.uploadPolicyData = async (req, res) => {
     try {
         if (!req.file) {
@@ -25,8 +16,8 @@ exports.uploadPolicyData = async (req, res) => {
         const filePath = req.file.path;
         const fileType = path.extname(req.file.originalname).toLowerCase().substring(1);
 
-        console.log(`📁 File uploaded: ${req.file.originalname}`);
-        console.log(`🔄 Starting worker thread to process ${fileType.toUpperCase()} file...`);
+        console.log(` File uploaded: ${req.file.originalname}`);
+        console.log(` Starting worker thread to process ${fileType.toUpperCase()} file...`);
 
         // Create worker thread
         const worker = new Worker(path.join(__dirname, '../workers/csvProcessor.worker.js'), {
@@ -48,9 +39,9 @@ exports.uploadPolicyData = async (req, res) => {
         // Handle worker messages
         worker.on('message', (message) => {
             if (message.type === 'progress') {
-                console.log(`📊 Progress: ${message.processed}/${message.total} rows processed`);
+                console.log(` Progress: ${message.processed}/${message.total} rows processed`);
             } else if (message.type === 'complete') {
-                console.log('✅ File processing completed!');
+                console.log(' File processing completed!');
                 console.log(`   Total: ${message.results.total}`);
                 console.log(`   Success: ${message.results.success}`);
                 console.log(`   Failed: ${message.results.failed}`);
@@ -58,22 +49,22 @@ exports.uploadPolicyData = async (req, res) => {
                     console.log('   Errors:', message.results.errors.slice(0, 5));
                 }
             } else if (message.type === 'error') {
-                console.error('❌ Worker error:', message.error);
+                console.error(' Worker error:', message.error);
             }
         });
 
         worker.on('error', (error) => {
-            console.error('❌ Worker thread error:', error);
+            console.error(' Worker thread error:', error);
         });
 
         worker.on('exit', (code) => {
             if (code !== 0) {
-                console.error(`❌ Worker stopped with exit code ${code}`);
+                console.error(` Worker stopped with exit code ${code}`);
             }
         });
 
     } catch (error) {
-        console.error('❌ Upload error:', error);
+        console.error(' Upload error:', error);
         res.status(500).json({
             success: false,
             message: error.message
@@ -81,11 +72,6 @@ exports.uploadPolicyData = async (req, res) => {
     }
 };
 
-/**
- * @desc    Search policies by username
- * @route   GET /api/policies/search?username=John
- * @access  Public
- */
 exports.searchPoliciesByUsername = async (req, res) => {
     try {
         const { username } = req.query;
@@ -137,11 +123,6 @@ exports.searchPoliciesByUsername = async (req, res) => {
     }
 };
 
-/**
- * @desc    Get aggregated policies by each user
- * @route   GET /api/policies/aggregate
- * @access  Public
- */
 exports.getAggregatedPolicies = async (req, res) => {
     try {
         const aggregatedData = await Policy.aggregate([

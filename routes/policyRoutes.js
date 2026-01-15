@@ -7,9 +7,6 @@ const {
     getAggregatedPolicies
 } = require('../controllers/policyController');
 
-/**
- * Policy Routes
- */
 
 // @route   POST /api/policies/upload
 // @desc    Upload and process CSV/XLSX file
