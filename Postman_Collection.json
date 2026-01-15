@@ -1,0 +1,189 @@
+{
+    "info": {
+        "name": "Policy Management API",
+        "description": "Complete API collection for testing policy management endpoints",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Policies",
+            "item": [
+                {
+                    "name": "Upload CSV/XLSX",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "file",
+                                    "type": "file",
+                                    "src": "sample-policies.csv"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/policies/upload",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "policies",
+                                "upload"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Search by Username",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/policies/search?username=Alice",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "policies",
+                                "search"
+                            ],
+                            "query": [
+                                {
+                                    "key": "username",
+                                    "value": "Alice"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Aggregated Policies",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/policies/aggregate",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "policies",
+                                "aggregate"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Messages",
+            "item": [
+                {
+                    "name": "Schedule Message",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"message\": \"Policy renewal reminder for Q1 2026\",\n  \"day\": \"2026-01-20\",\n  \"time\": \"14:30\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/messages/schedule",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "messages",
+                                "schedule"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Scheduled Messages",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/messages/scheduled",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "messages",
+                                "scheduled"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel Scheduled Message",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5000/api/messages/scheduled/:id",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "messages",
+                                "scheduled",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "MESSAGE_ID_HERE"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/health",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "health"
+                    ]
+                }
+            }
+        }
+    ]
+}

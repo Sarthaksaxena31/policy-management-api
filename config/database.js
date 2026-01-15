@@ -1,0 +1,40 @@
+const mongoose = require('mongoose');
+
+/**
+ * Database Connection Configuration
+ * Establishes connection to MongoDB with retry logic
+ */
+const connectDB = async () => {
+    try {
+        const options = {
+            // Modern connection options (no deprecated warnings)
+            serverSelectionTimeoutMS: 5000,
+            socketTimeoutMS: 45000,
+        };
+
+        const conn = await mongoose.connect(process.env.MONGODB_URI, options);
+
+        console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
+        console.log(`📊 Database: ${conn.connection.name}`);
+
+        // Connection event handlers
+        mongoose.connection.on('error', (err) => {
+            console.error('❌ MongoDB connection error:', err);
+        });
+
+        mongoose.connection.on('disconnected', () => {
+            console.warn('⚠️  MongoDB disconnected. Attempting to reconnect...');
+        });
+
+        mongoose.connection.on('reconnected', () => {
+            console.log('✅ MongoDB reconnected');
+        });
+
+    } catch (error) {
+        console.error('❌ MongoDB connection failed:', error.message);
+        // Retry connection after 5 seconds
+        setTimeout(connectDB, 5000);
+    }
+};
+
+module.exports = connectDB;
